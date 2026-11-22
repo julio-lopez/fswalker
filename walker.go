@@ -188,7 +188,6 @@ func (w *Walker) isExcluded(path string) bool {
 func (w *Walker) process(_ context.Context, f *fspb.File) error {
 	// Print a short overview if we're running in verbose mode.
 	if w.Verbose {
-		fmt.Println(NormalizePath(f.Path, f.Info.IsDir))
 		ts := proto.Clone(f.Info.Modified)
 		info := []string{
 			fmt.Sprintf("size(%d)", f.Info.Size),
@@ -201,7 +200,7 @@ func (w *Walker) process(_ context.Context, f *fspb.File) error {
 		for _, fp := range f.Fingerprint {
 			info = append(info, fmt.Sprintf("%s(%s)", fspb.Fingerprint_Method_name[int32(fp.Method)], fp.Value))
 		}
-		fmt.Println(strings.Join(info, ", "))
+		fmt.Println(NormalizePath(f.Path, f.Info.IsDir), strings.Join(info, ", "))
 	}
 
 	// Add file to the walk which will later be written out to disk.
